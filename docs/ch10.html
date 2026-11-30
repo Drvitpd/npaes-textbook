@@ -701,7 +701,7 @@ footer.foot{margin-top:22px;font-size:13.5px;color:var(--muted);border-top:1px s
   }
   function adjust(required,prior){
     const diff=required-prior;
-    if(Math.abs(diff)<0.005) return {diff:0,html:`<div class="why">ยอดค่าเผื่อคงเหลือเท่ากับยอดเป้าหมายแล้ว จึงไม่ต้องบันทึกรายการปรับปรุง</div>`};
+    if(Math.abs(diff)<0.005) return {diff:0,html:`<div class="why">ยอดค่าเผื่อคงเหลือเท่ากับยอดที่ควรมีแล้ว จึงไม่ต้องบันทึกรายการปรับปรุง</div>`};
     if(diff>0) return {diff,html:je('รายการปรับปรุง ณ วันสิ้นงวด',[{dr:1,acct:'ค่าใช้จ่ายหนี้สงสัยจะสูญ',amt:diff},{dr:0,acct:'ค่าเผื่อหนี้สงสัยจะสูญ',amt:diff}],'ย่อหน้า 7.5')};
     return {diff,html:je('รายการกลับรายการค่าเผื่อส่วนเกิน',[{dr:1,acct:'ค่าเผื่อหนี้สงสัยจะสูญ',amt:-diff},{dr:0,acct:'รายได้จากการกลับรายการผลขาดทุน',amt:-diff}],'ตัวอย่างที่ 7.4')};
   }
